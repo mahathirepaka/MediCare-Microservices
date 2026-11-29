@@ -1,0 +1,81 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: billing-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/medicare_billing?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 15000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:}
+
+# Tiered billing settings.
+billing:
+  followup-discount-percent: 40
+  default-consultation-fee: 500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      DOCTOR-SERVICE:
+        sliding-window-size: 6
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 60
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+      BILLING-SERVICE:
+        sliding-window-size: 6
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 60
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+  timelimiter:
+    instances:
+      DOCTOR-SERVICE:
+        timeout-duration: 20s
+      BILLING-SERVICE:
+        timeout-duration: 20s
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+platform-events:
+  notification-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8088}
+  analytics-url: ${ANALYTICS_SERVICE_URL:http://localhost:8089}
+  notification-key: ${NOTIFICATION_INTERNAL_KEY:}
+  analytics-key: ${ANALYTICS_INTERNAL_KEY:}

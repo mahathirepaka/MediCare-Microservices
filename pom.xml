@@ -1,0 +1,5 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.medicare</groupId><artifactId>medicare-platform</artifactId><version>1.0.0</version><packaging>pom</packaging>
+  <modules><module>eureka-server</module><module>auth-service</module><module>doctor-service</module><module>appointment-service</module><module>billing-service</module><module>queue-service</module><module>ai-service</module><module>medical-record-service</module><module>notification-service</module><module>analytics-service</module><module>api-gateway</module></modules>
+</project>

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+application-local.yml
+*.log
+target/
+node_modules/
+uploads/
+.idea/
+.vscode/
